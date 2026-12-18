@@ -1,6 +1,6 @@
 {
   "name": "vybrium",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Vybrium - open-source personal digital security platform: zero-knowledge password manager, authenticator, security intelligence and digital identity map.",
   "license": "MIT",
   "private": true,

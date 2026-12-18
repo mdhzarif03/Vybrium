@@ -45,13 +45,13 @@
   // ---------------- shadow-DOM UI ----------------
   let host = null; let root = null;
   const CSS = `:host{all:initial} *{box-sizing:border-box;font:13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .menu,.banner{position:fixed;z-index:2147483647;background:#fff;color:#151b26;border:1px solid #cfd6e4;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.25);overflow:hidden}
+  .menu,.banner{position:fixed;z-index:2147483647;background:#fff;color:#15181d;border:1px solid #cdd1d8;border-radius:10px;box-shadow:0 12px 32px rgba(16,20,28,.18),0 2px 6px rgba(16,20,28,.08);overflow:hidden}
   .menu{min-width:240px;max-width:340px}.item{display:flex;gap:.6rem;align-items:center;padding:.55rem .75rem;cursor:pointer;border:0;background:#fff;width:100%;text-align:left;color:inherit}
-  .item:hover,.item:focus{background:#e7ecff;outline:none}.item small{display:block;color:#5d6879}.head{padding:.4rem .75rem;background:#f4f6fa;color:#5d6879;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
-  .logo{width:22px;height:22px;border-radius:6px;background:#3b5bdb;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
-  .banner{top:14px;right:14px;width:340px;padding:.9rem}.banner h4{margin:0 0 .3rem;font-size:14px}.banner p{margin:0 0 .7rem;color:#5d6879;word-break:break-all}
-  .row{display:flex;gap:.5rem;flex-wrap:wrap}button.b{padding:.45rem .8rem;border-radius:7px;border:1px solid #cfd6e4;background:#fff;cursor:pointer;color:#151b26}button.b.p{background:#3b5bdb;border-color:#3b5bdb;color:#fff;font-weight:600}
-  @media (prefers-color-scheme:dark){.menu,.banner,.item{background:#161c27;color:#e6eaf2;border-color:#2a3344}.item:hover,.item:focus{background:#1f2a52}.head{background:#1d2533}button.b{background:#1d2533;color:#e6eaf2;border-color:#2a3344}.item small,.banner p{color:#98a3b8}}`;
+  .item:hover,.item:focus{background:#e2f3f0;outline:none}.item small{display:block;color:#596069}.head{padding:.4rem .75rem;background:#f6f7f8;color:#596069;font-size:11px;font-weight:500}
+  .logo{width:22px;height:22px;border-radius:6px;background:#0b7a6e;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+  .banner{top:14px;right:14px;width:340px;padding:.9rem}.banner h4{margin:0 0 .3rem;font-size:14px}.banner p{margin:0 0 .7rem;color:#596069;word-break:break-all}
+  .row{display:flex;gap:.5rem;flex-wrap:wrap}button.b{padding:.45rem .8rem;border-radius:7px;border:1px solid #cdd1d8;background:#fff;cursor:pointer;color:#15181d}button.b.p{background:#0b7a6e;border-color:#0b7a6e;color:#fff;font-weight:600}
+  @media (prefers-color-scheme:dark){.menu,.banner,.item{background:#131518;color:#ececef;border-color:#363b43}.item:hover,.item:focus{background:#0f2b27}.head{background:#1a1d21}button.b{background:#1a1d21;color:#ececef;border-color:#363b43}.item small,.banner p{color:#9ba2ad}}`;
   function ui() {
     if (!host) {
       host = document.createElement('div');

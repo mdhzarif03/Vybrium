@@ -5,7 +5,7 @@ import { estimateStrength } from '/shared/strength.js';
 const MIN_LEN = 12;
 
 function screen(title, ...body) {
-  return h('div', { class: 'auth' }, h('div', { class: 'panel card' }, h('h1', {}, logoMark(32), title), ...body));
+  return h('div', { class: 'auth' }, h('div', { class: 'auth-brand' }, logoMark(28), 'Vybrium'), h('div', { class: 'panel card' }, h('h1', {}, title), ...body), h('div', { class: 'auth-foot' }, 'Your digital identity. Fortified.'));
 }
 const msg = (kind = '') => h('div', { class: `notice ${kind}`, role: 'alert', hidden: true });
 function show(box, text, kind = 'danger') { box.className = `notice ${kind}`; box.textContent = text; box.hidden = !text; }

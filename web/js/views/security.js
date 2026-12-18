@@ -79,7 +79,7 @@ export default async function (app) {
     const tile = (n, label, bad) => h('div', { class: 'card stat' }, h('div', { class: 'num', style: bad && n ? { color: 'var(--danger)' } : {} }, n), h('div', { class: 'lab' }, label));
     fill(root, 
       h('div', { class: 'page-head' }, h('h1', {}, 'Security intelligence')),
-      h('div', { class: 'grid', style: { gridTemplateColumns: 'auto 1fr', alignItems: 'center' } },
+      h('div', { class: 'grid', style: { gridTemplateColumns: 'auto 1fr', alignItems: 'stretch', marginBottom: '1rem' } },
         h('div', { class: 'card', style: { display: 'grid', placeItems: 'center' } }, scoreRing(a.score), h('strong', {}, a.grade)),
         h('div', { class: 'grid cols-4' }, tile(t.logins, 'Saved logins'), tile(t.weak, 'Weak passwords', true), tile(t.reused, 'Reused passwords', true), tile(t.breached, state.lastCheck ? 'Breached passwords' : 'Breached (not checked)', true), tile(t.old, 'Due for update'), tile(t.duplicates, 'Duplicate entries'), tile(t.insecure, 'Saved for http sites'), tile(t.healthy, 'Healthy passwords'))),
       h('div', { class: 'card' },

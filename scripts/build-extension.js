@@ -80,7 +80,8 @@ export function buildExtension({ outDir = path.join(ROOT, 'dist', 'extension'), 
   const add = (to, from) => files.set(to, fs.readFileSync(from));
   for (const f of ['background.js', 'core.js', 'content.js', 'popup.html', 'popup.js', 'popup.css']) add(f, path.join(ROOT, 'extension/src', f));
   add('ui.js', path.join(ROOT, 'web/js/ui.js'));
-  add('app.css', path.join(ROOT, 'web/css/app.css'));
+  files.set('app.css', Buffer.from(fs.readFileSync(path.join(ROOT, 'web/css/app.css'), 'utf8').replaceAll('../fonts/', 'fonts/')));
+  for (const f of ['geist-latin-wght-normal.woff2', 'geist-latin-ext-wght-normal.woff2', 'geist-mono-latin-wght-normal.woff2', 'LICENSE-Geist-OFL.txt']) add('fonts/' + f, path.join(ROOT, 'web/fonts', f));
   add('vendor/jsQR.js', path.join(ROOT, 'web/vendor/jsQR.js'));
   for (const [rel, full] of walk(path.join(ROOT, 'shared'))) add('shared/' + rel, full);
   for (const [rel, full] of walk(path.join(ROOT, 'extension/icons'))) add('icons/' + rel, full);

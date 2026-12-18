@@ -4,7 +4,7 @@
 
 Vybrium is an open-source personal digital security platform with a web app and a browser extension (Chrome, Edge, Firefox). It combines four pillars: a password manager, a TOTP authenticator, security intelligence, and a digital identity map that shows which accounts depend on which.
 
-> **Status: v0.1.0, unaudited.** This is a working implementation with automated tests, but it has **not** had an independent security review. Do not rely on it for secrets you cannot afford to lose until it has been reviewed. See [Feature status](docs/feature-status.md) for exactly what is and is not implemented.
+> **Status: v0.1.1, unaudited.** This is a working implementation with automated tests, but it has **not** had an independent security review. Do not rely on it for secrets you cannot afford to lose until it has been reviewed. See [Feature status](docs/feature-status.md) for exactly what is and is not implemented.
 
 ## Quick start
 
@@ -38,4 +38,4 @@ Zero-knowledge works only over a trustworthy channel. Serve the app over HTTPS i
 
 ## License
 
-MIT for Vybrium. Third-party: EFF large wordlist (CC BY 3.0), jsQR 1.4.0 (Apache-2.0). See [LICENSE](LICENSE).
+MIT for Vybrium. Third-party: EFF large wordlist (CC BY 3.0), jsQR 1.4.0 (Apache-2.0), Geist and Geist Mono fonts (SIL OFL 1.1, self-hosted in `web/fonts/`). See [LICENSE](LICENSE).

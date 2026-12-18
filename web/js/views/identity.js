@@ -14,7 +14,7 @@ function layout(nodes, edges, W = 900, H = 600) {
   const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
   const pos = nodes.map((_, i) => ({ x: W / 2 + Math.cos((i / n) * 6.2832) * W * 0.25 + (rnd() - 0.5) * 10, y: H / 2 + Math.sin((i / n) * 6.2832) * H * 0.25 + (rnd() - 0.5) * 10, dx: 0, dy: 0 }));
   const links = edges.map((e) => [idx.get(e.from), idx.get(e.to)]).filter(([a, b]) => a !== undefined && b !== undefined);
-  const k = Math.sqrt(((W - 2 * pad) * (H - 2 * pad)) / Math.max(n, 1)) * 0.8;
+  const k = Math.sqrt(((W - 2 * pad) * (H - 2 * pad)) / Math.max(n, 1)) * 0.5;
   const iters = n > 200 ? 100 : 250;
   let temp = W / 8;
   for (let it = 0; it < iters; it++) {
@@ -24,7 +24,7 @@ function layout(nodes, edges, W = 900, H = 600) {
         let dx = pos[i].x - pos[j].x; let dy = pos[i].y - pos[j].y;
         let d = Math.hypot(dx, dy);
         if (d < 0.01) { dx = rnd() - 0.5; dy = rnd() - 0.5; d = Math.hypot(dx, dy) || 1; }
-        const f = (k * k) / d; // repulsion magnitude
+        const f = d > 3 * k ? 0 : (k * k) / d; // repulsion magnitude (short-range, so unlinked nodes are not flung to the edges)
         pos[i].dx += (dx / d) * f; pos[i].dy += (dy / d) * f; pos[j].dx -= (dx / d) * f; pos[j].dy -= (dy / d) * f;
       }
     }
@@ -35,7 +35,7 @@ function layout(nodes, edges, W = 900, H = 600) {
       pos[a].dx -= (dx / d) * f; pos[a].dy -= (dy / d) * f; pos[b].dx += (dx / d) * f; pos[b].dy += (dy / d) * f;
     }
     for (const p of pos) {
-      p.dx += (W / 2 - p.x) * 0.05; p.dy += (H / 2 - p.y) * 0.05; // gentle gravity keeps components together
+      p.dx += (W / 2 - p.x) * 0.12; p.dy += (H / 2 - p.y) * 0.12; // gentle gravity keeps components together
       const d = Math.hypot(p.dx, p.dy) || 1;
       const step = Math.min(d, temp);
       p.x = Math.min(W - pad, Math.max(pad, p.x + (p.dx / d) * step));
@@ -114,11 +114,11 @@ export default function (app) {
   const nm = (id) => byId.get(id).label;
   const el = h('div', {},
     h('div', { class: 'page-head' }, h('h1', {}, 'Digital identity map'), h('div', { class: 'row' }, h('button', { onclick: () => zoom(0.8), 'aria-label': 'Zoom in' }, '+'), h('button', { onclick: () => zoom(1.25), 'aria-label': 'Zoom out' }, '−'), h('button', { onclick: () => { Object.assign(view, { x: 0, y: 0, w: W, h: H }); apply(); } }, 'Reset view'))),
-    h('div', { class: 'grid cols-4', style: { marginBottom: '1rem' } },
-      h('div', { class: 'card stat' }, h('div', { class: 'num' }, st.accounts), h('div', { class: 'lab' }, 'Accounts')),
-      h('div', { class: 'card stat' }, h('div', { class: 'num' }, st.emails + st.phones), h('div', { class: 'lab' }, 'Emails & phones')),
-      h('div', { class: 'card stat' }, h('div', { class: 'num', style: st.spof.length ? { color: 'var(--danger)' } : {} }, st.spof.length), h('div', { class: 'lab' }, 'Single points of failure')),
-      h('div', { class: 'card stat' }, h('div', { class: 'num' }, st.cycles.length), h('div', { class: 'lab' }, 'Circular recovery links'))),
+    h('div', { class: 'strip' },
+      h('div', { class: 'stat' }, h('div', { class: 'num' }, st.accounts), h('div', { class: 'lab' }, 'Accounts')),
+      h('div', { class: 'stat' }, h('div', { class: 'num' }, st.emails + st.phones), h('div', { class: 'lab' }, 'Emails & phones')),
+      h('div', { class: 'stat' }, h('div', { class: 'num', style: st.spof.length ? { color: 'var(--danger)' } : {} }, st.spof.length), h('div', { class: 'lab' }, 'Single points of failure')),
+      h('div', { class: 'stat' }, h('div', { class: 'num' }, st.cycles.length), h('div', { class: 'lab' }, 'Circular recovery links'))),
     h('div', { class: 'grid', style: { gridTemplateColumns: 'minmax(0,2fr) minmax(260px,1fr)' } },
       h('div', {}, h('div', { class: 'map-wrap' }, svg), h('div', { class: 'legend', style: { marginTop: '.6rem' } }, h('span', {}, h('i', { style: { background: TYPE_COLOR.account } }), 'Account'), h('span', {}, h('i', { style: { background: TYPE_COLOR.email } }), 'Email address'), h('span', {}, h('i', { style: { background: TYPE_COLOR.phone } }), 'Recovery phone'), h('span', {}, 'Arrow = "relies on". Larger node = more dependents. Red ring = weak/reused single point of failure.'))),
       detail),

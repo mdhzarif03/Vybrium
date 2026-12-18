@@ -15,7 +15,7 @@ import { findMatches, parseUrl, registrableDomain, displayDomain } from './share
 import { generatePassword, generatePassphrase } from './shared/generator.js';
 import { generateTOTP } from './shared/totp.js';
 
-export const EXT_VERSION = '0.1.0';
+export const EXT_VERSION = '0.1.1';
 const PENDING_TTL = 90_000;
 const noop = () => {};
 

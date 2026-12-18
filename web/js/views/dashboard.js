@@ -24,12 +24,12 @@ export default async function (app) {
     const g = buildIdentityGraph(logins, { weakIds: new Set(a.weak), reusedIds: new Set(a.reusedGroups.flat()), totpLoginIds: new Set(logins.filter((l) => l.totpId).map((l) => l.id)) });
     const st = v.status;
     const favs = [...logins.filter((l) => l.favorite), ...logins.filter((l) => !l.favorite)].slice(0, 6);
-    const stat = (href, num, label, ic) => h('a', { class: 'card stat', href, style: { textDecoration: 'none', color: 'inherit' } }, h('div', { class: 'row' }, icon(ic, 16), h('span', { class: 'lab' }, label)), h('div', { class: 'num' }, num));
+    const stat = (href, num, label, ic) => h('a', { class: 'stat', href, style: { textDecoration: 'none', color: 'inherit' } }, h('div', { class: 'row' }, icon(ic, 16), h('span', { class: 'lab' }, label)), h('div', { class: 'num' }, num));
     fill(root, 
       h('div', { class: 'page-head' }, h('h1', {}, `Welcome${app.session.user.displayName ? ', ' + app.session.user.displayName : ''}`), h('span', { class: 'muted' }, 'Your digital identity. Fortified.')),
       alerts.length > 0 && h('div', { class: 'notice warn', role: 'alert' }, h('strong', {}, `${alerts.length} unread security alert${alerts.length > 1 ? 's' : ''}: `), alerts[0].title, ' ', h('a', { href: '#/activity' }, 'View alerts')),
       v.undecryptable.size > 0 && h('div', { class: 'notice danger' }, `${v.undecryptable.size} item${v.undecryptable.size > 1 ? 's' : ''} could not be decrypted with your current key. This can happen after a vault reset on the server.`),
-      h('div', { class: 'grid cols-4' }, stat('#/vault', logins.length, 'Passwords', 'key'), stat('#/authenticator', v.totps().length, 'Authenticator codes', 'clock'), stat('#/devices', devices.length || '-', 'Connected devices', 'device'), stat('#/identity', g.stats.spof.length, 'Single points of failure', 'map')),
+      h('div', { class: 'strip' }, stat('#/vault', logins.length, 'Passwords', 'key'), stat('#/authenticator', v.totps().length, 'Authenticator codes', 'clock'), stat('#/devices', devices.length || '-', 'Connected devices', 'device'), stat('#/identity', g.stats.spof.length, 'Single points of failure', 'map')),
       h('div', { class: 'grid cols-2', style: { marginTop: '1rem' } },
         h('div', { class: 'card' }, h('div', { class: 'row between' }, h('h2', {}, 'Security health'), h('a', { href: '#/security' }, 'Details')),
           h('div', { class: 'row', style: { gap: '1.5rem' } }, scoreRing(a.score), h('div', {}, h('strong', {}, a.grade), a.recommendations.length ? h('ul', { style: { paddingLeft: '1.1rem', margin: '.4rem 0' } }, a.recommendations.slice(0, 3).map((r) => h('li', {}, `${r.items.length} ${r.title.toLowerCase()}`))) : h('p', { class: 'muted' }, logins.length ? 'No issues found.' : 'Add logins to see your score.')))),

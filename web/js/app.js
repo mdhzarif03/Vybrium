@@ -185,17 +185,18 @@ function buildShell(active) {
   app.api.account().then((a) => { if (a.stats.unreadAlerts) { badge.textContent = a.stats.unreadAlerts; badge.hidden = false; } }).catch(() => {});
 
   const content = h('main', { class: 'main', id: 'main', tabindex: '-1' });
-  const nav = h('nav', { class: 'nav', 'aria-label': 'Main' }, NAV.map(([id, ic, label]) =>
-    h('a', { href: '#/' + id, 'aria-current': id === active ? 'page' : null }, icon(ic), t('nav.' + id, label), id === 'activity' ? badge : null)));
+  const GROUPS = [['Workspace', ['dashboard', 'vault', 'authenticator', 'generator']], ['Protection', ['security', 'identity']], ['Account', ['devices', 'activity', 'sync', 'settings', 'extension']]];
+  const navItem = ([id, ic, label]) => h('a', { href: '#/' + id, 'aria-current': id === active ? 'page' : null }, icon(ic), t('nav.' + id, label), id === 'activity' ? badge : null);
+  const nav = h('nav', { class: 'nav', 'aria-label': 'Main' }, GROUPS.map(([title, ids]) => [h('div', { class: 'nav-group' }, title), ids.map((id) => navItem(NAV.find((n) => n[0] === id)))]));
   const sidebar = h('aside', { class: 'sidebar' },
-    h('div', { class: 'brand' }, logoMark(30), h('div', {}, 'Vybrium', h('small', {}, 'Your digital identity. Fortified.'))),
+    h('div', { class: 'brand' }, logoMark(26), 'Vybrium'),
     nav,
     h('div', { class: 'side-foot' },
       h('div', { class: 'syncbar' }, syncDot, syncText),
-      h('div', { class: 'muted small', style: { padding: '0 .6rem .4rem', overflow: 'hidden', textOverflow: 'ellipsis' } }, app.session.email),
-      h('div', { class: 'row', style: { padding: '0 .3rem' } },
-        h('button', { class: 'ghost', onclick: () => app.lock() }, icon('lock'), t('action.lock', 'Lock')),
-        h('button', { class: 'ghost', onclick: async () => { if (await confirmDialog('Sign out', 'Sign out of this device? Your encrypted local copy will be removed from this browser.', { confirmLabel: 'Sign out' })) app.logout(); } }, icon('logout'), t('action.logout', 'Sign out')))));
+      h('div', { class: 'who' }, h('div', { class: 'avatar', 'aria-hidden': 'true' }, (app.session.email || '?').charAt(0).toUpperCase()), h('span', { title: app.session.email }, app.session.email)),
+      h('div', { class: 'actions' },
+        h('button', { onclick: () => app.lock() }, icon('lock', 15), t('action.lock', 'Lock')),
+        h('button', { onclick: async () => { if (await confirmDialog('Sign out', 'Sign out of this device? Your encrypted local copy will be removed from this browser.', { confirmLabel: 'Sign out' })) app.logout(); } }, icon('logout', 15), t('action.logout', 'Sign out')))));
   const topbar = h('div', { class: 'topbar' }, h('button', { class: 'icon-btn', 'aria-label': 'Menu', onclick: () => document.body.classList.toggle('nav-open') }, icon('menu')), logoMark(24), h('strong', {}, 'Vybrium'));
   const el = h('div', { class: 'shell' }, sidebar, h('div', {}, topbar, content));
   return { el, content, cleanup: () => unsub.forEach((u) => u()) };

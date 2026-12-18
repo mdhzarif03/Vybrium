@@ -140,7 +140,7 @@ export default function (app, { params }) {
   const filtersEl = h('div', { class: 'card filters' });
   const listEl = h('div', { class: 'card', style: { padding: '.5rem' } });
   const detailEl = h('div', { class: 'card' });
-  const search = h('input', { type: 'search', placeholder: 'Search name, URL, username, tags, notes', 'aria-label': 'Search vault', oninput: debounce((ev) => { st.q = ev.target.value; drawList(); }, 120) });
+  const search = h('input', { type: 'search', placeholder: 'Search vault', 'aria-label': 'Search vault', oninput: debounce((ev) => { st.q = ev.target.value; drawList(); }, 120) });
   const sort = h('select', { 'aria-label': 'Sort', onchange: (ev) => { st.sort = ev.target.value; drawList(); } }, [['name', 'Name'], ['recent', 'Recently changed'], ['created', 'Newest'], ['oldpw', 'Oldest password']].map(([val, l]) => h('option', { value: val }, l)));
   let analysis = null;
   let totpTimer = null;
@@ -262,5 +262,7 @@ export default function (app, { params }) {
   if (params.id) { st.selected = params.id; drawList(); drawDetail(); }
   const unsub = app.on((ev) => { if (['vault:change', 'vault:synced', 'vault:load'].includes(ev)) draw(); });
 
-  return { el: h('div', {}, h('div', { class: 'page-head' }, h('h1', {}, 'Password vault')), h('div', { class: 'split' }, filtersEl, listEl, detailEl)), cleanup: () => { unsub(); clearInterval(totpTimer); } };
+  const onSlash = (e) => { if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) && !document.querySelector('.backdrop')) { e.preventDefault(); search.focus(); } };
+  document.addEventListener('keydown', onSlash);
+  return { el: h('div', {}, h('div', { class: 'page-head' }, h('h1', {}, 'Password vault')), h('div', { class: 'split' }, filtersEl, listEl, detailEl)), cleanup: () => { document.removeEventListener('keydown', onSlash); unsub(); clearInterval(totpTimer); } };
 }

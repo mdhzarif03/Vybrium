@@ -1,0 +1,20 @@
+{
+  "name": "vybrium",
+  "version": "0.1.0",
+  "description": "Vybrium - open-source personal digital security platform: zero-knowledge password manager, authenticator, security intelligence and digital identity map.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "start": "node --no-warnings server/src/index.js",
+    "dev": "node --no-warnings --watch server/src/index.js",
+    "test": "node --no-warnings --test test/*.test.js",
+    "build:extension": "node scripts/build-extension.js",
+    "package": "node scripts/package-release.js",
+    "lint:syntax": "node scripts/check-syntax.js"
+  },
+  "optionalDependencies": {
+    "nodemailer": "^6.9.0"
+  }
+}
